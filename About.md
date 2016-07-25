@@ -17,6 +17,7 @@ This starter kit is based on a very common product scenario as follows:
 - `assets` - Images and vendor stylesheets.
 - `src` - Contains all the source code. All the common shared services, components etc are directly present inside `src`. Whereas route specific components are present in their corresponding folders.
  - main.js - Contains bootstrapping and routing configuration and hooks.
+- `build-gh-pages` - Builds the project on `gh-pages` branches if github is used for deployment.
 
 ### File/Module Descriptions
 
@@ -32,7 +33,7 @@ This is the component for the home page. Not much to tell here.
 
 Component for the User route, this is the template for user profile page. It can be reached by clicking the avatar in the header after logging in the app. The profile page shows the items created by the user.
 
-### item/Item.vue
+#### item/Item.vue
 
 This is the component for seeing an Item in read mode.
 
@@ -56,9 +57,37 @@ Generic modal component used throughout the app for login, help etc.
 
 Service to handle authentication. Use to login, logout or get user details.
 
-### ItemService.js
+#### ItemService.js
 
 Basic service to fetch any item from Firebase.
 
+
+### Firebase backend
+
+A new Firebase project has to be created before using this starter kit for actual purposes. Otherwise it keeps using the demo backend. There are primarily 2 things to ensure in your Firebase project:
+
+- Authentication: Do switch on the Twitter and Facebook authentication for your project. This will require to create app on Twitter and Facebook for your product and then add the app credentials into Firebase console. [Read more here](https://firebase.google.com/docs/auth/).
+
+- Security rules: Before going public, make sure you have right security rules to provide right access levels on the database. Example rules:
+
+```
+{
+  "rules": {
+    ".read": true, // Anybody can read anything
+
+    "items": {
+      "$itemId": {
+        ".write": "auth != null && !data.exists() || auth.uid == data.child('createdBy').val()"
+      }
+    },
+
+    "users": {
+      "$userId": {
+        ".write": "auth != null && auth.uid == $userId"
+      }
+    }
+  }
+}
+```
 
 
