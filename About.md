@@ -1,0 +1,64 @@
+VueFire Hackathon Starter is a basic template single page app which provides with minimalistic things to get up a descent and good looking app up and running with features like User module, authentication etc.
+
+This project is based upon `webpack-simple` template for Vue.js which in turn is based on `vue-loader` that allows writing single file components i.e. HTML, CSS and JavaScript of one component all in a single file. So every `*.vue` file you find in the project is an independent Vue.js component.
+
+### Project idealogy
+
+This starter kit is based on a very common product scenario as follows:
+
+- Any visitor can login in the app using Twitter/Facebook accounts, hence called as *user*.
+- Every user can then create *items*. An item can be anything such as invoice, notes etc - as long it is storable in firebase. For demo purposes, the starter kit allows user to create notes. Every item has a `title` and `notes` field. These items get stored under `items` key in Firebase and are linked to the created user under the `users` key by `uid`.
+- The concept of item is very basic. It can be shrinked or expanded to any level as per requirements of the product.
+- Every user can visit his profile page where he can see his created items. Profile pages can be viewed by anyone, even if not logged in.
+
+### Project Structure
+
+- `index.html` - Only HTML file served. Starting point.
+- `assets` - Images and vendor stylesheets.
+- `src` - Contains all the source code. All the common shared services, components etc are directly present inside `src`. Whereas route specific components are present in their corresponding folders.
+ - main.js - Contains bootstrapping and routing configuration and hooks.
+
+### File/Module Descriptions
+
+#### `App.vue`
+
+This is the main component that renders in `index.html` first of all. It contains the common header, footer and the routing placeholder element where every route inserts its corresponding component. Most of the common styles can be found here.
+
+#### home/Home.vue
+
+This is the component for the home page. Not much to tell here.
+
+#### user/User.vue
+
+Component for the User route, this is the template for user profile page. It can be reached by clicking the avatar in the header after logging in the app. The profile page shows the items created by the user.
+
+### item/Item.vue
+
+This is the component for seeing an Item in read mode.
+
+#### edit/Edit.vue
+
+This is the component for editing an Item.
+
+#### ItemTile.vue
+
+A shared component to show any item as a small tile in the app. Used in user profile page.
+
+#### Notification.vue, NotificationStore.js, Notifications.vue
+
+These make up the notification system in the app. `NotificationStore.js` is a singleton service that keeps track of the notifications.
+
+#### Modal.vue
+
+Generic modal component used throughout the app for login, help etc.
+
+#### Auth.js
+
+Service to handle authentication. Use to login, logout or get user details.
+
+### ItemService.js
+
+Basic service to fetch any item from Firebase.
+
+
+
