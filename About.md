@@ -2,7 +2,13 @@ VueFire Hackathon Starter is a basic template single page app which provides wit
 
 This project is based upon `webpack-simple` template for Vue.js which in turn is based on `vue-loader` that allows writing single file components i.e. HTML, CSS and JavaScript of one component all in a single file. So every `*.vue` file you find in the project is an independent Vue.js component.
 
-### Project idealogy
+### Index
+- [Project Ideology](#project-idealogy)
+- [Project Structure](#project-structure)
+- [File/Module Descriptions](#filemodule-descriptions)
+- [Firebase Backend](#firebase-backend)
+
+### Project Ideology
 
 This starter kit is based on a very common product scenario as follows:
 
