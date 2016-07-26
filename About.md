@@ -7,6 +7,7 @@ This project is based upon `webpack-simple` template for Vue.js which in turn is
 - [Project Structure](#project-structure)
 - [File/Module Descriptions](#filemodule-descriptions)
 - [Firebase Backend](#firebase-backend)
+- [Deployment](#deployment)
 
 ### Project Ideology
 
