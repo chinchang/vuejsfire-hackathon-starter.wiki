@@ -96,4 +96,12 @@ A new Firebase project has to be created before using this starter kit for actua
 }
 ```
 
+### Deployment
 
+Webpack is used to build this project. To build the project, run `npm run build`. This does 3 things:
+
+1. Generates `dist/build.js` which is all the JavaScript along with the templates.
+2. Generates `dist/style.css` which is all the custom CSS in the components. This is done by the `ExtractTextPlugin`
+3. Hooks up the generates JS and CSS file in `index.html`. Webpack is also configured to cache bust both these resources using a hash as query param on every build. **Caveat**: Right now both `build.js` and `style.css` are cache busted with the a single hash. Therefore, even if just file changes, both will be fetched over network for the users.
+
+**Important**: Webpack does the above mentioned modifications of `index.html` in the file itself, without making a copy. Therefore its recommended to run your production build on a separate branch so that your original `index.html` remains untouched.
